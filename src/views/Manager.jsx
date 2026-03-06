@@ -8,7 +8,7 @@ function Manager() {
 
   function addLog(message) {
     const time = new Date().toLocaleTimeString();
-    setLogs((prev) => [`[${time}] ${message}`, ...prev]);
+    setLog((prev) => [`[${time}] ${message}`, ...prev]);
   }
 
   function assignClinician(e) {
@@ -24,7 +24,7 @@ function Manager() {
   setAppointment("");
 }
 
-  rreturn (
+  return (
   <div className="manager">
     <h1>Manager View</h1>
 
@@ -50,7 +50,7 @@ function Manager() {
 
     <div className="log">
       <h2>Activity Log</h2>
-      {logs.map((msg, i) => (
+      {log.map((msg, i) => (
         <div key={i}>{msg}</div>
       ))}
     </div>
