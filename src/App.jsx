@@ -1,5 +1,6 @@
 import Patient from "./views/Patient";
 import Manager from "./views/Manager";
+import Clinician from "./views/Clinician";
 
 
 function App() {
@@ -7,6 +8,7 @@ function App() {
   <div> 
     <Manager />
     <Patient />
+    <Clinician />
   </div>
   );
   
