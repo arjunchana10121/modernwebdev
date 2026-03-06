@@ -20,3 +20,20 @@ button {
   margin-top: 20px;
   opacity: 0.8;
 }
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.register-form input {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.register-form button {
+  width: 160px;
+}
