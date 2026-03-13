@@ -1,22 +1,68 @@
-.clinician {
-  padding: 24px;
+.clinician h1 {
+  margin: 0 0 16px;
+  color: #2a6d58;
+  font-size: 30px;
+}
+
+.appointment-card {
+  background: #f4faf6;
+  border: 1px solid #dcecdf;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.appointment-card h2 {
+  margin: 0 0 12px;
+  color: #2d4b5e;
+}
+
+.appointment-card p {
+  margin: 6px 0;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
+  gap: 12px;
 }
 
 button {
-  padding: 10px 12px;
-  border-radius: 8px;
-  border: 1px solid #ccc;
+  background: #2f8b66;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
+  transition: 0.2s ease;
+}
+
+button:hover {
+  background: #246d50;
+  transform: translateY(-1px);
 }
 
 .log {
-  margin-top: 20px;
-  opacity: 0.8;
+  margin-top: 22px;
+  background: #f4faf6;
+  border: 1px solid #dcecdf;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.log h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  color: #2d4b5e;
+}
+
+.log div {
+  padding: 6px 0;
+  border-bottom: 1px solid #e7f1ea;
+}
+
+.log div:last-child {
+  border-bottom: none;
 }

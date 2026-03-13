@@ -3,55 +3,69 @@ import "./Clinician.scss";
 
 function Clinician() {
   const [log, setLog] = useState([]);
+  onst [appointmentStatus, setAppointmentStatus] = useState("Scheduled");
 
-  function addLog(message) {
-    const time = new Date().toLocaleTimeString();
-    setLog((prev) => [`[${time}] ${message}`, ...prev]);
-  }
+const appointment = {
+  id: "APT-102",
+  patient: "John Smith",
+  vaccine: "Yellow Fever",
+  time: "10:30 AM",
+};
 
-  function viewAppointments() {
-    addLog("Viewing assigned appointments.");
-  }
+function addLog(message) {
+  const time = new Date().toLocaleTimeString();
+  setLog((prev) => [`[${time}] ${message}`, ...prev]);
+}
 
-  function viewAppointmentDetails() {
-    addLog("Viewing appointment details.");
-  }
+function viewAppointments() {
+  addLog("Viewing assigned appointments.");
+}
 
-  function markInProgress() {
-    addLog("Marking appointment as in progress.");
-  }
+function markInProgress() {
+  setAppointmentStatus("In Progress");
+  addLog("Appointment marked as in progress.");
+}
 
-  function markCompleted() {
-    addLog("Marking appointment as completed.");
-  }
+function markCompleted() {
+  setAppointmentStatus("Completed");
+  addLog("Appointment marked as completed.");
+}
 
-  function recordVaccination() {
-    addLog("Recording vaccination delivery.");
-  }
+function recordVaccination() {
+  addLog("Vaccination delivery recorded.");
+}
 
-  function recordOutcomeNotes() {
-    addLog("Recording outcome notes.");
-  }
+function addOutcomeNotes() {
+  addLog("Outcome notes added.");
+}
 
-  return (
-    <div className="clinician">
-      <h1>Clinician View</h1>
+return (
+  <div className="clinician">
+    <h1>Clinician View</h1>
 
-      <div className="actions">
-        <button onClick={viewAppointments}>View Appointments</button>
-        <button onClick={viewAppointmentDetails}>View Appointment Details</button>
-        <button onClick={markInProgress}>Mark In Progress</button>
-        <button onClick={markCompleted}>Mark Completed</button>
-        <button onClick={recordVaccination}>Record Vaccination</button>
-        <button onClick={recordOutcomeNotes}>Add Outcome Notes</button>
-      </div>
+    <div className="appointment-card">
+      <h2>Current Appointment</h2>
+      <p><strong>Appointment ID:</strong> {appointment.id}</p>
+      <p><strong>Patient:</strong> {appointment.patient}</p>
+      <p><strong>Vaccine:</strong> {appointment.vaccine}</p>
+      <p><strong>Time:</strong> {appointment.time}</p>
+      <p><strong>Status:</strong> {appointmentStatus}</p>
+    </div>  
+<div className="actions">
+  <button onClick={viewAppointments}>View Appointments</button>
+  <button onClick={markInProgress}>Mark In Progress</button>
+  <button onClick={markCompleted}>Mark Completed</button>
+  <button onClick={recordVaccination}>Record Vaccination</button>
+  <button onClick={addOutcomeNotes}>Add Outcome Notes</button>
+</div>
 
-      <div className="log">
-        {log.map((msg, i) => (
-          <div key={i}>{msg}</div>
-        ))}
-      </div>
+  <div className="log">
+    <h2>Activity Log</h2>
+    {log.map((msg, i) => (
+      <div key={i}>{msg}</div>
+      ))}
     </div>
+  </div>
   );
 }
 
