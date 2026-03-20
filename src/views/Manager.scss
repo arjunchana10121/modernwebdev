@@ -1,23 +1,16 @@
-.assign-form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 20px;
+.clinician-list {
+  margin-top: 20px;
+  background: #f4faf6;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #dcecdf;
 }
 
-.assign-form input {
-  padding: 10px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
+.clinician-item {
+  padding: 6px 0;
+  border-bottom: 1px solid #e7f1ea;
 }
 
-.assign-form button {
-  width: 180px;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 20px;
+.clinician-item:last-child {
+  border-bottom: none;
 }
