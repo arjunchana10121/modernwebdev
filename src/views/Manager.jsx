@@ -3,93 +3,75 @@ import "./Manager.scss";
 
 function Manager() {
   const [log, setLog] = useState([]);
-  const [clinician, setClinician] = useState("");
-  const [appointment, setAppointment] = useState("");
-  const [patientName, setPatientName] = useState("");
+  const [clinicianName, setClinicianName] = useState("");
+  const [clinicianEmail, setClinicianEmail] = useState("");
+  const [clinicians, setClinicians] = useState([]);
 
   function addLog(message) {
     const time = new Date().toLocaleTimeString();
     setLog((prev) => [`[${time}] ${message}`, ...prev]);
   }
 
-  function assignClinician(e) {
+  function createClinician(e) {
     e.preventDefault();
 
-    if (!clinician || !appointment) {
-      addLog("Please fill all fields before assigning.");
+    if (!clinicianName || !clinicianEmail) {
+      addLog("Please fill all clinician fields.");
       return;
     }
 
-    addLog(`Assigned clinician ${clinician} to appointment ${appointment}`);
-    setClinician("");
-    setAppointment("");
-  }
-
-  function createPatient(e) {
-    e.preventDefault();
-
-    if (!patientName) {
-      addLog("Please enter a patient name.");
+    if (!clinicianEmail.includes("@")) {
+      addLog("Invalid email address.");
       return;
     }
 
-    addLog(`Created patient account for ${patientName}`);
-    setPatientName("");
-  }
+    const newClinician = {
+      name: clinicianName,
+      email: clinicianEmail,
+    };
 
-  function rescheduleAppointment() {
-    addLog("Rescheduling appointment.");
-  }
+    setClinicians((prev) => [...prev, newClinician]);
 
-  function cancelAppointment() {
-    addLog("Cancelling appointment.");
-  }
+    addLog(`Created clinician account for ${clinicianName}`);
 
-  function viewClinicianAvailability() {
-    addLog("Viewing clinician availability.");
+    setClinicianName("");
+    setClinicianEmail("");
   }
 
   return (
     <div className="manager">
       <h1>Manager View</h1>
 
-      <form onSubmit={assignClinician} className="assign-form">
-        <h2>Assign Clinician</h2>
+      <form onSubmit={createClinician} className="assign-form">
+        <h2>Create Clinician Account</h2>
 
         <input
           type="text"
           placeholder="Clinician Name"
-          value={clinician}
-          onChange={(e) => setClinician(e.target.value)}
+          value={clinicianName}
+          onChange={(e) => setClinicianName(e.target.value)}
         />
 
         <input
-          type="text"
-          placeholder="Appointment ID"
-          value={appointment}
-          onChange={(e) => setAppointment(e.target.value)}
+          type="email"
+          placeholder="Clinician Email"
+          value={clinicianEmail}
+          onChange={(e) => setClinicianEmail(e.target.value)}
         />
 
-        <button type="submit">Assign Clinician</button>
+        <button type="submit">Create Clinician</button>
       </form>
 
-      <form onSubmit={createPatient} className="assign-form">
-        <h2>Create Patient Account</h2>
+      <div className="clinician-list">
+        <h2>Clinicians</h2>
 
-        <input
-          type="text"
-          placeholder="Patient Name"
-          value={patientName}
-          onChange={(e) => setPatientName(e.target.value)}
-        />
+        {clinicians.length === 0 && <p>No clinicians created yet.</p>}
 
-        <button type="submit">Create Patient</button>
-      </form>
-
-      <div className="actions">
-        <button onClick={rescheduleAppointment}>Reschedule Appointment</button>
-        <button onClick={cancelAppointment}>Cancel Appointment</button>
-        <button onClick={viewClinicianAvailability}>View Clinician Availability</button>
+        {clinicians.map((c, i) => (
+          <div key={i} className="clinician-item">
+            {c.name} - {c.email}
+          </div>
+        ))}
       </div>
 
       <div className="log">
