@@ -5,6 +5,7 @@ function Patient() {
   const [log, setLog] = useState([]);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [selectedSlot, setSelectedSlot] = useState("");
 
   function addLog(message) {
     const time = new Date().toLocaleTimeString();
@@ -32,8 +33,18 @@ function Patient() {
     addLog("Viewing available appointment slots.");
   }
 
+  function selectSlot(slot) {
+    setSelectedSlot(slot);
+    addLog(`Selected slot ${slot}`);
+  }
+
   function bookAppointment() {
-    addLog("Booking appointment.");
+    if (!selectedSlot) {
+      addLog("Please select an appointment slot first.");
+      return;
+    }
+
+    addLog(`Booked appointment for ${selectedSlot}`);
   }
 
   function rescheduleAppointment() {
@@ -79,6 +90,20 @@ function Patient() {
         <button onClick={rescheduleAppointment}>Reschedule Appointment</button>
         <button onClick={cancelAppointment}>Cancel Appointment</button>
         <button onClick={viewOutcomes}>View Outcomes</button>
+      </div>
+
+      <div className="slots">
+        <h2>Available Appointment Slots</h2>
+
+        <div className="slot-buttons">
+          <button onClick={() => selectSlot("09:00 AM")}>09:00 AM</button>
+          <button onClick={() => selectSlot("10:30 AM")}>10:30 AM</button>
+          <button onClick={() => selectSlot("12:00 PM")}>12:00 PM</button>
+        </div>
+
+        {selectedSlot && (
+          <p className="selected-slot">Selected Slot: {selectedSlot}</p>
+        )}
       </div>
 
       <div className="log">
