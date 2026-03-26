@@ -1,16 +1,34 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./Patient.scss";
 
 function Patient() {
+  const apiURL = "http://softwarehub.uk/unibase/traveljabs/v1";
+  const clinicsEndpoint = `${apiURL}/api/clinics`;
+  const appointmentsEndpoint = `${apiURL}/api/appointments`;
+
   const [log, setLog] = useState([]);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [selectedSlot, setSelectedSlot] = useState("");
 
+  const [clinics, setClinics] = useState([]);
+  const [appointments, setAppointments] = useState([]);
+
   function addLog(message) {
     const time = new Date().toLocaleTimeString();
     setLog((prev) => [`[${time}] ${message}`, ...prev]);
   }
+
+  const apiGet = async (endpoint, setter) => {
+    const response = await fetch(endpoint);
+    const result = await response.json();
+    console.log(result)
+    setter(result);
+  };
+
+  useEffect(() => {
+    apiGet(clinicsEndpoint, setClinics);
+  }, []);
 
   function registerAccount(e) {
     e.preventDefault();
@@ -26,10 +44,12 @@ function Patient() {
   }
 
   function searchClinics() {
+    apiGet(clinicsEndpoint, setClinics);
     addLog("Searching for clinics.");
   }
 
   function viewSlots() {
+    apiGet(appointmentsEndpoint, setAppointments);
     addLog("Viewing available appointment slots.");
   }
 
@@ -92,13 +112,45 @@ function Patient() {
         <button onClick={viewOutcomes}>View Outcomes</button>
       </div>
 
+      <div className="clinics">
+        <h2>Clinics</h2>
+
+        {clinics.length === 0 && <p>No clinics loaded yet.</p>}
+
+        {clinics.map((clinic, i) => (
+          <div key={clinic.ClinicID || i}>
+            {clinic.ClinicName || clinic.name || `Clinic ${i + 1}`}
+          </div>
+        ))}
+      </div>
+
       <div className="slots">
         <h2>Available Appointment Slots</h2>
 
         <div className="slot-buttons">
-          <button onClick={() => selectSlot("09:00 AM")}>09:00 AM</button>
-          <button onClick={() => selectSlot("10:30 AM")}>10:30 AM</button>
-          <button onClick={() => selectSlot("12:00 PM")}>12:00 PM</button>
+          {appointments.length > 0 ? (
+            appointments.map((appointment, i) => {
+              const slotTime =
+                appointment.AppointmentDatetime ||
+                appointment.appointmentDatetime ||
+                `Slot ${i + 1}`;
+
+              return (
+                <button
+                  key={appointment.AppointmentID || i}
+                  onClick={() => selectSlot(slotTime)}
+                >
+                  {slotTime}
+                </button>
+              );
+            })
+          ) : (
+            <>
+              <button onClick={() => selectSlot("09:00 AM")}>09:00 AM</button>
+              <button onClick={() => selectSlot("10:30 AM")}>10:30 AM</button>
+              <button onClick={() => selectSlot("12:00 PM")}>12:00 PM</button>
+            </>
+          )}
         </div>
 
         {selectedSlot && (
