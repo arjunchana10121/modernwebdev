@@ -15,7 +15,6 @@ function Manager() {
     setLog((prev) => [`[${time}] ${message}`, ...prev]);
   }
 
-  
   async function fetchClinicians() {
     const response = await fetch(`${apiURL}/staff`);
     const result = await response.json();
@@ -25,7 +24,6 @@ function Manager() {
   useEffect(() => {
     fetchClinicians();
   }, []);
-
 
   async function createClinician(e) {
     e.preventDefault();
@@ -51,13 +49,23 @@ function Manager() {
     console.log(result);
 
     addLog(`Created clinician ${clinicianFirstName} ${clinicianLastName}`);
-
-    
     fetchClinicians();
 
     setClinicianFirstName("");
     setClinicianLastName("");
     setClinicId("");
+  }
+
+  async function deleteClinician(id, firstname, lastname) {
+    const response = await fetch(`${apiURL}/staff/${id}`, {
+      method: "DELETE",
+    });
+
+    const result = await response.json();
+    console.log(result);
+
+    addLog(`Deleted clinician ${firstname} ${lastname}`);
+    fetchClinicians();
   }
 
   return (
@@ -98,7 +106,17 @@ function Manager() {
 
         {clinicians.map((c) => (
           <div key={c.StaffID} className="clinician-item">
-            {c.StaffFirstname} {c.StaffLastname} - Clinic {c.StaffClinicID}
+            <span>
+              {c.StaffFirstname} {c.StaffLastname} - Clinic {c.StaffClinicID}
+            </span>
+
+            <button
+              onClick={() =>
+                deleteClinician(c.StaffID, c.StaffFirstname, c.StaffLastname)
+              }
+            >
+              Delete
+            </button>
           </div>
         ))}
       </div>
