@@ -31,16 +31,71 @@ function Manager() {
     };
 
     setClinicians((prev) => [...prev, newClinician]);
-
     addLog(`Created clinician account for ${clinicianName}`);
 
     setClinicianName("");
     setClinicianEmail("");
   }
 
+  const totalClinicians = clinicians.length;
+  const totalPatients = 136;
+  const totalVaccines = 20;
+  const pendingAppointments = 0;
+
   return (
     <div className="manager">
-      <h1>Manager View</h1>
+      <h1>Manager Dashboard</h1>
+      <p className="manager-subtitle">
+        Overview of clinic records and appointments.
+      </p>
+
+      <div className="stats-grid">
+        <div className="stat-card">
+          <h2>{totalClinicians}</h2>
+          <p>Total Clinicians</p>
+        </div>
+
+        <div className="stat-card">
+          <h2>{totalPatients}</h2>
+          <p>Total Patients</p>
+        </div>
+
+        <div className="stat-card">
+          <h2>{totalVaccines}</h2>
+          <p>Total Vaccines</p>
+        </div>
+
+        <div className="stat-card">
+          <h2>{pendingAppointments}</h2>
+          <p>Pending Appointments</p>
+        </div>
+      </div>
+
+      <div className="quick-actions">
+        <h2>Quick Actions</h2>
+
+        <div className="quick-actions-grid">
+          <div className="quick-card">
+            <h3>Clinicians</h3>
+            <p>Manage clinician accounts</p>
+          </div>
+
+          <div className="quick-card">
+            <h3>Patients</h3>
+            <p>Search and manage patients</p>
+          </div>
+
+          <div className="quick-card">
+            <h3>Appointments</h3>
+            <p>Track bookings and schedules</p>
+          </div>
+
+          <div className="quick-card">
+            <h3>Vaccines</h3>
+            <p>Review available vaccines</p>
+          </div>
+        </div>
+      </div>
 
       <form onSubmit={createClinician} className="assign-form">
         <h2>Create Clinician Account</h2>
@@ -85,3 +140,19 @@ function Manager() {
 }
 
 export default Manager;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

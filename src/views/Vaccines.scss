@@ -1,0 +1,42 @@
+.vaccines {
+  h1 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    color: #243b53;
+    font-size: 3.2rem;
+  }
+
+  .subtitle {
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+    color: #52606d;
+  }
+
+  .vaccine-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .vaccine-card {
+    background: #f8fbfc;
+    border: 1px solid #d9e7ea;
+    border-radius: 16px;
+    padding: 1.25rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  }
+
+  .vaccine-card h2 {
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+    color: #102a43;
+  }
+
+  .price {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #2f855a;
+    margin: 0;
+  }
+}
