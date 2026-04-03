@@ -16,6 +16,7 @@ function Header({ activeTab, setActiveTab }) {
           {activeTab === "manager" && "Exit Manager"}
           {activeTab === "patient" && "Exit Patient"}
           {activeTab === "clinician" && "Exit Clinician"}
+          {activeTab === "vaccines" && "Exit Vaccines"}
         </button>
       </div>
 
@@ -41,7 +42,14 @@ function Header({ activeTab, setActiveTab }) {
           Patients
         </button>
 
-        <button>Vaccines</button>
+        <button
+            className={activeTab === "vaccines" ? "active" : ""}
+            onClick={() => setActiveTab("vaccines")}
+        >
+        Vaccines
+        </button>
+
+        
       </nav>
     </header>
   );

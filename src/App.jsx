@@ -4,6 +4,7 @@ import Manager from "./views/Manager";
 import Clinician from "./views/Clinician";
 import Header from "./layout/Header";
 import Card from "./UI/Card";
+import Vaccines from "./views/Vaccines";
 import "./App.css";
 
 function App() {
@@ -20,6 +21,10 @@ function App() {
 
     if (activeTab === "clinician") {
       return <Clinician />;
+    }
+
+    if (activeTab === "vaccines") {
+    return <Vaccines />;
     }
   }
 
