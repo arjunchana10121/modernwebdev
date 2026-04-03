@@ -1,251 +1,84 @@
 .manager {
-  h1 {
-    margin-top: 0;
-    margin-bottom: 1rem;
-    color: #059669;
-  }
+  padding: 40px;
+  background-color: #f4f6f8;
+  border-radius: 16px;
+}
 
-  h2 {
-    margin-bottom: 0.75rem;
-    color: #111827;
-    font-size: 1.1rem;
-  }
 
-<<<<<<< HEAD
-  .assign-form,
-  .clinician-list,
-  .log {
-    margin-bottom: 1.5rem;
-=======
-.clinician-item:last-child {
-  border-bottom: none;
+.manager h1 {
+  font-size: 36px;
+  margin-bottom: 20px;
+  color: #2c3e50;
 }
 
 .assign-form {
   display: flex;
-  flex-direction: column; 
-  gap: 0.75rem;
-  max-width: 500px; 
+  gap: 15px;
+  margin-bottom: 30px;
+  align-items: center;
+  flex-wrap: wrap;
 }
 
 .assign-form input {
-  width: 100%; 
-  padding: 0.8rem;
-  border-radius: 10px;
-  border: 1px solid #cbd5e1;
-  background: #f8fafc;
-}
-
-.assign-form input:focus {
-  outline: none;
-  border-color: #059669;
-  background: #fff;
+  padding: 12px 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  width: 200px;
+  font-size: 14px;
 }
 
 .assign-form button {
-  align-self: flex-start; 
-  padding: 0.75rem 1.2rem;
+  padding: 12px 20px;
+  background-color: #2e8b57;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
 }
 
-.manager {
-  h1 {
-    margin: 0 0 0.75rem;
-    color: #243b53;
-    font-size: 3.2rem;
-  }
+.assign-form button:hover {
+  background-color: #246b45;
+}
 
-  .manager-subtitle {
-    margin: 0 0 2rem;
-    color: #52606d;
-    font-size: 1.1rem;
-  }
 
-  h2 {
-    margin: 0 0 1rem;
-    color: #102a43;
-    font-size: 1.2rem;
-  }
+.clinician-list {
+  background: #eef3f1;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
 
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1.2rem;
-    margin-bottom: 2.2rem;
-  }
+.clinician-list h2 {
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
 
-  .stat-card {
-    background: #ffffff;
-    border: 1px solid #d9e7ea;
-    border-radius: 16px;
-    padding: 1.5rem;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-  }
+.clinician-item {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  font-size: 15px;
+}
 
-  .stat-card h2 {
-    margin: 0 0 0.7rem;
-    font-size: 2.2rem;
-    color: #243b53;
-  }
+.clinician-item:last-child {
+  border-bottom: none;
+}
 
-  .stat-card p {
-    margin: 0;
-    color: #52606d;
-    font-size: 1.05rem;
-  }
 
-  .quick-actions {
-    margin-bottom: 2rem;
-  }
+.log {
+  background: #eef3f1;
+  padding: 20px;
+  border-radius: 12px;
+}
 
-  .quick-actions-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.2rem;
-  }
+.log h2 {
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
 
-  .quick-card {
-    background: #ffffff;
-    border: 1px solid #d9e7ea;
-    border-radius: 16px;
-    padding: 1.4rem;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-  }
-
-  .quick-card h3 {
-    margin: 0 0 0.7rem;
-    color: #243b53;
-    font-size: 1.7rem;
-  }
-
-  .quick-card p {
-    margin: 0;
-    color: #52606d;
-    font-size: 1rem;
-    line-height: 1.5;
-  }
-
-  .assign-form,
-  .clinician-list,
-  .log {
-    margin-bottom: 1.8rem;
->>>>>>> f06412acb7fc76830669bae1757bacbc66e1bc7a
-  }
-
-  .assign-form {
-    display: flex;
-    flex-direction: column;
-<<<<<<< HEAD
-    gap: 0.75rem;
-  }
-
-  input {
-    padding: 0.8rem;
-    border-radius: 10px;
-    border: 1px solid #cbd5e1;
-    background: #f8fafc;
-  }
-
-  input:focus {
-    outline: none;
-    border-color: #059669;
-    background: #fff;
-  }
-
-  button {
-    border: none;
-    border-radius: 10px;
-    padding: 0.75rem;
-    background: #059669;
-    color: white;
-    cursor: pointer;
-    transition: 0.2s;
-  }
-
-  button:hover {
-    background: #047857;
-  }
-
-  .clinician-list {
-    background: #f8fafc;
-    border-radius: 12px;
-    padding: 1rem;
-    border: 1px solid #e5e7eb;
-  }
-
-  .clinician-item {
-    padding: 0.6rem 0;
-    border-bottom: 1px solid #e5e7eb;
-  }
-
-  .clinician-item:last-child {
-    border-bottom: none;
-  }
-
-  .log {
-    background: #f8fafc;
-    border-radius: 12px;
-    padding: 1rem;
-    border: 1px solid #e5e7eb;
-  }
-
-  .log div {
-    padding: 0.4rem 0;
-    border-bottom: 1px solid #e5e7eb;
-  }
-
-=======
-    gap: 0.85rem;
-    max-width: 620px;
-  }
-
-  .assign-form input {
-    width: 100%;
-    padding: 0.9rem 1rem;
-    border-radius: 12px;
-    border: 1px solid #cbd5e1;
-    background: #f8fafc;
-    font-size: 1rem;
-  }
-
-  .assign-form input:focus {
-    outline: none;
-    border-color: #2f9e86;
-    background: #fff;
-  }
-
-  .assign-form button {
-    align-self: flex-start;
-    border: none;
-    border-radius: 12px;
-    padding: 0.85rem 1.3rem;
-    background: #2f9e86;
-    color: white;
-    font-weight: 700;
-    cursor: pointer;
-    transition: 0.2s ease;
-  }
-
-  .assign-form button:hover {
-    background: #257d6a;
-  }
-
-  .clinician-list,
-  .log {
-    background: #f8fbfc;
-    border: 1px solid #d9e7ea;
-    border-radius: 16px;
-    padding: 1.2rem;
-  }
-
-  .clinician-item,
-  .log div {
-    padding: 0.6rem 0;
-    border-bottom: 1px solid #d9e7ea;
-  }
-
-  .clinician-item:last-child,
->>>>>>> f06412acb7fc76830669bae1757bacbc66e1bc7a
-  .log div:last-child {
-    border-bottom: none;
-  }
+.log div {
+  padding: 6px 0;
+  font-size: 14px;
+  color: #444;
 }

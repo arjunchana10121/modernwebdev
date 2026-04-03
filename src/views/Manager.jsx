@@ -1,130 +1,104 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./Manager.scss";
 
 function Manager() {
   const [log, setLog] = useState([]);
-  const [clinicianName, setClinicianName] = useState("");
-  const [clinicianEmail, setClinicianEmail] = useState("");
+  const [clinicianFirstName, setClinicianFirstName] = useState("");
+  const [clinicianLastName, setClinicianLastName] = useState("");
+  const [clinicId, setClinicId] = useState("");
   const [clinicians, setClinicians] = useState([]);
+
+  const apiURL = "http://localhost:5000/api";
 
   function addLog(message) {
     const time = new Date().toLocaleTimeString();
     setLog((prev) => [`[${time}] ${message}`, ...prev]);
   }
 
-  function createClinician(e) {
+  
+  async function fetchClinicians() {
+    const response = await fetch(`${apiURL}/staff`);
+    const result = await response.json();
+    setClinicians(result);
+  }
+
+  useEffect(() => {
+    fetchClinicians();
+  }, []);
+
+
+  async function createClinician(e) {
     e.preventDefault();
 
-    if (!clinicianName || !clinicianEmail) {
+    if (!clinicianFirstName || !clinicianLastName || !clinicId) {
       addLog("Please fill all clinician fields.");
       return;
     }
 
-    if (!clinicianEmail.includes("@")) {
-      addLog("Invalid email address.");
-      return;
-    }
+    const response = await fetch(`${apiURL}/staff`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        firstname: clinicianFirstName,
+        lastname: clinicianLastName,
+        clinicId: Number(clinicId),
+      }),
+    });
 
-    const newClinician = {
-      name: clinicianName,
-      email: clinicianEmail,
-    };
+    const result = await response.json();
+    console.log(result);
 
-    setClinicians((prev) => [...prev, newClinician]);
-    addLog(`Created clinician account for ${clinicianName}`);
+    addLog(`Created clinician ${clinicianFirstName} ${clinicianLastName}`);
 
-    setClinicianName("");
-    setClinicianEmail("");
+    
+    fetchClinicians();
+
+    setClinicianFirstName("");
+    setClinicianLastName("");
+    setClinicId("");
   }
-
-  const totalClinicians = clinicians.length;
-  const totalPatients = 136;
-  const totalVaccines = 20;
-  const pendingAppointments = 0;
 
   return (
     <div className="manager">
       <h1>Manager Dashboard</h1>
-      <p className="manager-subtitle">
-        Overview of clinic records and appointments.
-      </p>
-
-      <div className="stats-grid">
-        <div className="stat-card">
-          <h2>{totalClinicians}</h2>
-          <p>Total Clinicians</p>
-        </div>
-
-        <div className="stat-card">
-          <h2>{totalPatients}</h2>
-          <p>Total Patients</p>
-        </div>
-
-        <div className="stat-card">
-          <h2>{totalVaccines}</h2>
-          <p>Total Vaccines</p>
-        </div>
-
-        <div className="stat-card">
-          <h2>{pendingAppointments}</h2>
-          <p>Pending Appointments</p>
-        </div>
-      </div>
-
-      <div className="quick-actions">
-        <h2>Quick Actions</h2>
-
-        <div className="quick-actions-grid">
-          <div className="quick-card">
-            <h3>Clinicians</h3>
-            <p>Manage clinician accounts</p>
-          </div>
-
-          <div className="quick-card">
-            <h3>Patients</h3>
-            <p>Search and manage patients</p>
-          </div>
-
-          <div className="quick-card">
-            <h3>Appointments</h3>
-            <p>Track bookings and schedules</p>
-          </div>
-
-          <div className="quick-card">
-            <h3>Vaccines</h3>
-            <p>Review available vaccines</p>
-          </div>
-        </div>
-      </div>
 
       <form onSubmit={createClinician} className="assign-form">
         <h2>Create Clinician Account</h2>
 
         <input
           type="text"
-          placeholder="Clinician Name"
-          value={clinicianName}
-          onChange={(e) => setClinicianName(e.target.value)}
+          placeholder="First Name"
+          value={clinicianFirstName}
+          onChange={(e) => setClinicianFirstName(e.target.value)}
         />
 
         <input
-          type="email"
-          placeholder="Clinician Email"
-          value={clinicianEmail}
-          onChange={(e) => setClinicianEmail(e.target.value)}
+          type="text"
+          placeholder="Last Name"
+          value={clinicianLastName}
+          onChange={(e) => setClinicianLastName(e.target.value)}
+        />
+
+        <input
+          type="number"
+          placeholder="Clinic ID"
+          value={clinicId}
+          onChange={(e) => setClinicId(e.target.value)}
         />
 
         <button type="submit">Create Clinician</button>
       </form>
 
       <div className="clinician-list">
-        <h2>Clinicians</h2>
+        <h2>Clinicians ({clinicians.length})</h2>
 
-        {clinicians.length === 0 && <p>No clinicians created yet.</p>}
+        {clinicians.length === 0 && <p>No clinicians found.</p>}
 
-        {clinicians.map((c, i) => (
-          <div key={i} className="clinician-item">
-            {c.name} - {c.email}
+        {clinicians.map((c) => (
+          <div key={c.StaffID} className="clinician-item">
+            {c.StaffFirstname} {c.StaffLastname} - Clinic {c.StaffClinicID}
           </div>
         ))}
       </div>
