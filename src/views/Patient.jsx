@@ -6,8 +6,9 @@ function Patient() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [selectedSlot, setSelectedSlot] = useState("");
+  const [clinics, setClinics] = useState([]);
 
-  const apiURL = "http://localhost/traveljabs-api";
+  const apiURL = "http://localhost:5000/api";
 
   function addLog(message) {
     const time = new Date().toLocaleTimeString();
@@ -28,11 +29,11 @@ function Patient() {
   }
 
   async function searchClinics() {
-    const response = await fetch(`${apiURL}/clinics.php`);
+    const response = await fetch(`${apiURL}/clinics`);
     const result = await response.json();
 
-    console.log(result);
-    addLog("Clinics loaded from API.");
+    setClinics(result);
+    addLog("Clinics loaded from backend.");
   }
 
   function viewSlots() {
@@ -96,6 +97,18 @@ function Patient() {
         <button onClick={rescheduleAppointment}>Reschedule Appointment</button>
         <button onClick={cancelAppointment}>Cancel Appointment</button>
         <button onClick={viewOutcomes}>View Outcomes</button>
+      </div>
+
+      <div className="clinics">
+        <h2>Clinics</h2>
+
+        {clinics.length === 0 && <p>No clinics loaded yet.</p>}
+
+        {clinics.map((clinic) => (
+          <div key={clinic.ClinicID}>
+            {clinic.ClinicName} - {clinic.ClinicPostcode}
+          </div>
+        ))}
       </div>
 
       <div className="slots">
