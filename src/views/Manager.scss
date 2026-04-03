@@ -14,3 +14,29 @@
 .clinician-item:last-child {
   border-bottom: none;
 }
+
+.assign-form {
+  display: flex;
+  flex-direction: column; 
+  gap: 0.75rem;
+  max-width: 500px; 
+}
+
+.assign-form input {
+  width: 100%; 
+  padding: 0.8rem;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+}
+
+.assign-form input:focus {
+  outline: none;
+  border-color: #059669;
+  background: #fff;
+}
+
+.assign-form button {
+  align-self: flex-start; 
+  padding: 0.75rem 1.2rem;
+}
