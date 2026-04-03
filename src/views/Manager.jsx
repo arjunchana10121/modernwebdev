@@ -7,6 +7,7 @@ function Manager() {
   const [clinicianLastName, setClinicianLastName] = useState("");
   const [clinicId, setClinicId] = useState("");
   const [clinicians, setClinicians] = useState([]);
+  const [editingId, setEditingId] = useState(null);
 
   const apiURL = "http://localhost:5000/api";
 
@@ -50,10 +51,35 @@ function Manager() {
 
     addLog(`Created clinician ${clinicianFirstName} ${clinicianLastName}`);
     fetchClinicians();
+    clearForm();
+  }
 
-    setClinicianFirstName("");
-    setClinicianLastName("");
-    setClinicId("");
+  async function updateClinician(e) {
+    e.preventDefault();
+
+    if (!clinicianFirstName || !clinicianLastName || !clinicId || !editingId) {
+      addLog("Please fill all clinician fields.");
+      return;
+    }
+
+    const response = await fetch(`${apiURL}/staff/${editingId}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        firstname: clinicianFirstName,
+        lastname: clinicianLastName,
+        clinicId: Number(clinicId),
+      }),
+    });
+
+    const result = await response.json();
+    console.log(result);
+
+    addLog(`Updated clinician ${clinicianFirstName} ${clinicianLastName}`);
+    fetchClinicians();
+    clearForm();
   }
 
   async function deleteClinician(id, firstname, lastname) {
@@ -68,12 +94,30 @@ function Manager() {
     fetchClinicians();
   }
 
+  function startEditClinician(clinician) {
+    setEditingId(clinician.StaffID);
+    setClinicianFirstName(clinician.StaffFirstname);
+    setClinicianLastName(clinician.StaffLastname);
+    setClinicId(clinician.StaffClinicID);
+    addLog(`Editing clinician ${clinician.StaffFirstname} ${clinician.StaffLastname}`);
+  }
+
+  function clearForm() {
+    setEditingId(null);
+    setClinicianFirstName("");
+    setClinicianLastName("");
+    setClinicId("");
+  }
+
   return (
     <div className="manager">
       <h1>Manager Dashboard</h1>
 
-      <form onSubmit={createClinician} className="assign-form">
-        <h2>Create Clinician Account</h2>
+      <form
+        onSubmit={editingId ? updateClinician : createClinician}
+        className="assign-form"
+      >
+        <h2>{editingId ? "Update Clinician" : "Create Clinician Account"}</h2>
 
         <input
           type="text"
@@ -96,7 +140,17 @@ function Manager() {
           onChange={(e) => setClinicId(e.target.value)}
         />
 
-        <button type="submit">Create Clinician</button>
+        <div className="form-buttons">
+          <button type="submit">
+            {editingId ? "Update Clinician" : "Create Clinician"}
+          </button>
+
+          {editingId && (
+            <button type="button" onClick={clearForm} className="cancel-button">
+              Cancel Edit
+            </button>
+          )}
+        </div>
       </form>
 
       <div className="clinician-list">
@@ -110,13 +164,16 @@ function Manager() {
               {c.StaffFirstname} {c.StaffLastname} - Clinic {c.StaffClinicID}
             </span>
 
-            <button
-              onClick={() =>
-                deleteClinician(c.StaffID, c.StaffFirstname, c.StaffLastname)
-              }
-            >
-              Delete
-            </button>
+            <div className="clinician-actions">
+              <button onClick={() => startEditClinician(c)}>Edit</button>
+              <button
+                onClick={() =>
+                  deleteClinician(c.StaffID, c.StaffFirstname, c.StaffLastname)
+                }
+              >
+                Delete
+              </button>
+            </div>
           </div>
         ))}
       </div>
@@ -132,7 +189,6 @@ function Manager() {
 }
 
 export default Manager;
-
 
 
 
