@@ -14,3 +14,31 @@
   margin-top: 8px;
   opacity: 0.9;
 }
+
+.nav-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  padding-bottom: 0.6rem;
+}
+
+.nav-tabs button {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid white; 
+  color: white;
+  font-size: 1.05rem;
+  cursor: pointer;
+  padding: 0.5rem 1.2rem;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.nav-tabs button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.nav-tabs button.active {
+  background: white;
+  color: #2f7e86;
+  font-weight: 600;
+}
